@@ -1,0 +1,166 @@
+========================================
+FINAL STEPS TO SUBMISSION
+========================================
+
+✅ COMPLETED SO FAR:
+- Code complete (Parts A+B+C)
+- 15 tests passed
+- API key configured
+- Git initialized and committed
+- Documentation created
+
+⏳ REMAINING STEPS (30 minutes):
+
+========================================
+STEP 1: PUSH TO GITHUB (5 minutes)
+========================================
+
+1. Go to https://github.com/new
+   - Repository name: linkplease-assignment
+   - Make it PUBLIC (important!)
+   - Don't initialize with README
+
+2. Copy your GitHub username and run:
+
+   git remote add origin https://github.com/YOUR_USERNAME/linkplease-assignment.git
+   git branch -M main
+   git push -u origin main
+
+3. Verify on GitHub that files are uploaded
+
+========================================
+STEP 2: DEPLOY ON RENDER.COM (10 minutes)
+========================================
+
+1. Go to https://render.com
+2. Sign in with GitHub
+3. Click "New +" → "Web Service"
+4. Select your repo: linkplease-assignment
+5. Render will auto-detect Python
+6. Add environment variable:
+   Key: PSEUDOGRAM_API_KEY
+   Value: a2wyMDA0bmFpa0BnbWFpbC5jb20.715ef7434eb8bee5cdcf
+7. Click "Create Web Service"
+8. Wait 5-10 minutes for deployment
+9. Save your URL: https://linkplease-assignment-xxxx.onrender.com
+
+========================================
+STEP 3: TEST DEPLOYED APP (5 minutes)
+========================================
+
+Replace YOUR_APP_URL with your actual URL:
+
+# Windows PowerShell:
+Invoke-RestMethod -Uri "https://YOUR_APP_URL/stats"
+
+# Create test rule:
+$body = @{keyword="PRICE";dm_message="Price: $99"} | ConvertTo-Json
+Invoke-RestMethod -Uri "https://YOUR_APP_URL/rules" -Method POST -Body $body -ContentType "application/json"
+
+# Check stats again:
+Invoke-RestMethod -Uri "https://YOUR_APP_URL/stats"
+
+========================================
+STEP 4: RUN LOAD TEST (5 minutes)
+========================================
+
+$env:WEBHOOK_URL="https://YOUR_APP_URL/webhook"
+python scripts/test_load.py
+
+Wait for results in load_test_results.json
+Verify: sent + failed + queued ≈ expected
+
+========================================
+STEP 5: RECORD LOOM VIDEO (10 minutes)
+========================================
+
+Go to https://loom.com/record
+Record screen + voice, 3 minutes max
+
+SCRIPT:
+
+"Hi, I'm Likhith. I built a complete Instagram automation system 
+for the LinkPlease assignment.
+
+TRADEOFF (1.5 min):
+I chose SQLite for simplicity - zero setup, works everywhere, 
+perfect for getting started quickly. What I gave up was 
+high-concurrency performance. SQLite is single-writer, so at 
+200+ events per second you'd see database lock contention.
+
+For this assignment's requirements - 50 events per second average - 
+SQLite handles it perfectly. But for production scale, I'd 
+migrate to PostgreSQL.
+
+ONE MORE WEEK (1.5 min):
+With one more week, I'd add five things:
+
+1. PostgreSQL - better concurrency, production-ready
+2. Redis message queue - decouple webhook acceptance from processing
+3. Separate worker processes - horizontal scaling
+4. Prometheus + Grafana - real-time monitoring and alerts
+5. Admin dashboard - manage rules, view queue, retry failed DMs
+
+The system works reliably now, but these would make it 
+production-scale ready. Thanks!"
+
+Save the Loom URL.
+
+========================================
+STEP 6: SUBMIT (2 minutes)
+========================================
+
+Use PowerShell:
+
+$submitBody = @{
+    email = "kl2004naik@gmail.com"
+    github_repo = "https://github.com/YOUR_USERNAME/linkplease-assignment"
+    working_url = "https://YOUR_APP_URL"
+    loom_url = "https://loom.com/share/YOUR_VIDEO_ID"
+    parts_completed = "A+B+C"
+    start_date = "2026-08-13"
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "https://pseudogram-api.onrender.com/v1/submit" -Method POST -Body $submitBody -ContentType "application/json"
+
+Expected response:
+{
+  "status": "success",
+  "message": "Submission received"
+}
+
+========================================
+POST-SUBMISSION CHECKLIST
+========================================
+
+□ GitHub repo is public
+□ Render app is live and responding
+□ All 3 endpoints tested and working
+□ Load test completed successfully
+□ Loom video is under 3 minutes
+□ Submission confirmed
+□ Keep Render app live for 7+ days
+
+========================================
+CONTACT INFO (FOR REFERENCE)
+========================================
+
+Your Name: Karamthoti Likhith Naik
+Email: kl2004naik@gmail.com
+Phone: +917207879868
+LinkedIn: https://www.linkedin.com/in/likhith-naik-karamthoti-likhith-naik-469799321
+API Key: a2wyMDA0bmFpa0BnbWFpbC5jb20.715ef7434eb8bee5cdcf
+
+========================================
+DEADLINE
+========================================
+
+August 17, 2026, 11:59 PM IST
+
+========================================
+GOOD LUCK! 🚀
+========================================
+
+You've built a complete, working system.
+All the hard work is done.
+Just follow these steps and you're set!
