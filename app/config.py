@@ -13,9 +13,6 @@ class Settings(BaseSettings):
     # Database
     database_url: str = "sqlite:///./linkplease.db"
     
-    # Webhook Security
-    webhook_secret: str = ""
-    
     # Retry Configuration
     max_retries: int = 5
     initial_retry_delay: float = 1.0

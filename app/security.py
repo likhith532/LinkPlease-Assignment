@@ -32,8 +32,8 @@ def verify_webhook_signature(request: Request, body: bytes) -> bool:
     
     received_signature = signature_header[7:]  # Remove "sha256=" prefix
     
-    # Compute expected signature using API key as secret
-    secret = settings.webhook_secret or settings.pseudogram_api_key
+    # Compute expected signature using API key as secret (per assignment spec)
+    secret = settings.pseudogram_api_key
     expected_signature = hmac.new(
         secret.encode('utf-8'),
         body,

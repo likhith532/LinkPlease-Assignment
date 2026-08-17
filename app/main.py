@@ -27,16 +27,24 @@ async def lifespan(app: FastAPI):
     """Application lifespan - startup and shutdown."""
     # Startup
     logger.info("Starting LinkPlease application...")
-    await start_worker()
-    await start_reconciliation_worker()
+    
+    # Don't start background workers during tests
+    import os
+    if os.getenv("TESTING") != "true":
+        await start_worker()
+        await start_reconciliation_worker()
+    
     logger.info("Application started")
     
     yield
     
     # Shutdown
     logger.info("Shutting down application...")
-    await stop_worker()
-    await stop_reconciliation_worker()
+    
+    if os.getenv("TESTING") != "true":
+        await stop_worker()
+        await stop_reconciliation_worker()
+    
     logger.info("Application stopped")
 
 

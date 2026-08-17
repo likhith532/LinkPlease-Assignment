@@ -55,7 +55,12 @@ def client(test_db):
     
     app.dependency_overrides[get_db] = override_get_db
     
+    # Disable background workers for tests to avoid database locking
+    import os
+    os.environ["TESTING"] = "true"
+    
     with TestClient(app) as test_client:
         yield test_client
     
     app.dependency_overrides.clear()
+    os.environ.pop("TESTING", None)

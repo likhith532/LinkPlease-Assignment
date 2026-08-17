@@ -22,7 +22,6 @@ pip install -r requirements.txt
 python scripts/setup_api_key.py
 
 # 3. Configure
-cp .env.example .env
 # Edit .env and add your PSEUDOGRAM_API_KEY
 
 # 4. Initialize database
@@ -102,18 +101,7 @@ python scripts/test_load.py
 
 ## Deployment
 
-### Render.com (Recommended)
-1. Push to GitHub
-2. Connect to Render.com
-3. Create Web Service from repo
-4. Set environment variables: `PSEUDOGRAM_API_KEY`, `WEBHOOK_SECRET`
-5. Deploy (uses `render.yaml` config)
-
-### Docker
-```bash
-docker build -t linkplease .
-docker run -p 8000:8000 -e PSEUDOGRAM_API_KEY=your_key linkplease
-```
+Push to GitHub and deploy to Render.com or any Python hosting service. Set the `PSEUDOGRAM_API_KEY` environment variable.
 
 ## Key Features
 
