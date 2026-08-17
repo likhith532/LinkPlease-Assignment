@@ -1,0 +1,119 @@
+========================================
+READY TO DEPLOY - FOLLOW THESE STEPS
+========================================
+
+✅ COMPLETED:
+- API key obtained: a2wyMDA0bmFpa0BnbWFpbC5jb20.715ef7434eb8bee5cdcf
+- All 15 tests passed
+- Git repository initialized
+- Code ready
+
+========================================
+STEP 1: PUSH TO GITHUB (5 min)
+========================================
+
+1. Go to https://github.com and create a new repository
+   Name: linkplease-assignment
+   Make it PUBLIC
+   Don't initialize with README
+
+2. Run these commands in your terminal:
+   
+   git remote add origin https://github.com/YOUR_USERNAME/linkplease-assignment.git
+   git branch -M main
+   git push -u origin main
+
+========================================
+STEP 2: DEPLOY ON RENDER.COM (10 min)
+========================================
+
+1. Go to https://render.com
+2. Sign in/Sign up (use GitHub)
+3. Click "New +" → "Web Service"
+4. Connect your GitHub repo: linkplease-assignment
+5. Render will auto-detect settings from render.yaml
+6. Add Environment Variable:
+   - Key: PSEUDOGRAM_API_KEY
+   - Value: a2wyMDA0bmFpa0BnbWFpbC5jb20.715ef7434eb8bee5cdcf
+7. Click "Create Web Service"
+8. Wait 5-10 minutes for deployment
+9. Your URL will be: https://linkplease-assignment-xxxx.onrender.com
+
+========================================
+STEP 3: TEST DEPLOYED APP (5 min)
+========================================
+
+Replace YOUR_APP_URL with your actual Render URL:
+
+# Create a test rule
+curl -X POST https://YOUR_APP_URL/rules \
+  -H "Content-Type: application/json" \
+  -d "{\"keyword\":\"PRICE\",\"dm_message\":\"Price: $99\"}"
+
+# Check stats
+curl https://YOUR_APP_URL/stats
+
+# Run load test
+$env:WEBHOOK_URL="https://YOUR_APP_URL/webhook"
+python scripts/test_load.py
+
+========================================
+STEP 4: RECORD LOOM VIDEO (10 min)
+========================================
+
+Go to https://loom.com
+Record 3-minute video:
+
+Topic 1 (1.5 min): One Tradeoff
+"I chose SQLite for simplicity - zero setup, works everywhere.
+What I gave up was high concurrency. SQLite is single-writer,
+so at 200+ events/sec you see lock contention. For this 
+assignment's 50 events/sec, it's perfect. For production, 
+I'd use PostgreSQL."
+
+Topic 2 (1.5 min): One More Week
+"With one more week I'd add:
+1. PostgreSQL for better concurrency
+2. Redis queue to decouple webhook processing
+3. Separate worker processes for scaling
+4. Prometheus monitoring
+5. Admin UI for managing rules"
+
+========================================
+STEP 5: SUBMIT (2 min)
+========================================
+
+curl -X POST https://pseudogram-api.onrender.com/v1/submit \
+  -H "Content-Type: application/json" \
+  -d "{
+    \"email\": \"kl2004naik@gmail.com\",
+    \"github_repo\": \"https://github.com/YOUR_USERNAME/linkplease-assignment\",
+    \"working_url\": \"https://YOUR_APP_URL\",
+    \"loom_url\": \"https://loom.com/share/YOUR_VIDEO_ID\",
+    \"parts_completed\": \"A+B+C\",
+    \"start_date\": \"2026-08-13\"
+  }"
+
+========================================
+IMPORTANT REMINDERS
+========================================
+
+- Keep Render app live for 7+ days after deadline
+- GitHub repo must be PUBLIC
+- Test all 3 endpoints before submitting
+- Loom video must be under 3 minutes
+- Deadline: August 17, 2026, 11:59 PM IST
+
+========================================
+YOUR INFORMATION
+========================================
+
+Name: Karamthoti Likhith Naik
+Email: kl2004naik@gmail.com
+Phone: +917207879868
+API Key: a2wyMDA0bmFpa0BnbWFpbC5jb20.715ef7434eb8bee5cdcf
+
+========================================
+
+TOTAL TIME TO COMPLETE: ~30 minutes
+YOU'RE ALMOST DONE! 🚀
